@@ -1,44 +1,31 @@
-ï»¿# Multiplayer Agentic
+# Multiplayer Agentic
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+[![IA Multiplayer](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/guia/)
 
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![IA Multiplayer](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/)
+## O que é
 
-**ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
+Este é um documento de conceito, não um programa pronto. Ele discute como seria um sistema em que pessoas, agentes de IA (como Claude Code e Codex) e bots do Telegram dividem os mesmos canais, como num chat de equipe. Hoje cada um usa a IA sozinho; a ideia é que o time inteiro, humanos e agentes, trabalhe junto e veja tudo o que está acontecendo. Serve para quem quer pensar esse modelo para uso próprio, para empresas ou para jogos. É só ler: cada página traz possibilidades, riscos e as fontes consultadas.
 
-## O que êÂ©
+## 📖 Ler o conceito
 
-Este êÂ© um documento de conceito, nêÂ£o um programa pronto. Ele discute como seria um sistema em que pessoas, agentes de IA (como Claude Code e Codex) e bots do Telegram dividem os mesmos canais, como num chat de equipe. Hoje cada um usa a IA sozinho; a ideia êÂ© que o time inteiro, humanos e agentes, trabalhe junto e veja tudo o que estêÂ¡ acontecendo. Serve para quem quer pensar esse modelo para uso prêÂ³prio, para empresas ou para jogos. êâ° sêÂ³ ler: cada pêÂ¡gina traz possibilidades, riscos e as fontes consultadas.
+Página completa (landing + documento): **https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/guia/**
 
-## ê°Å¸ââ Ler o conceito
-
-PêÂ¡gina completa (landing + documento): **https://linnoff88-dev.github.io/arckhe-/guia/**
-
-- A ideia, formas do sistema, base têÂ©cnica e questêÂµes em aberto
-- Limites e seguranêÂ§a êÂ· Personalidades e perfis
-- Seis cenêÂ¡rios: uso local, com convidados, um setor, empresa inteira, games, clientes e fornecedores
-- Empresas, jogos, caso ARCKHÉ e 17 fontes numeradas
+- A ideia, formas do sistema, base técnica e questões em aberto
+- Limites e segurança · Personalidades e perfis
+- Seis cenários: uso local, com convidados, um setor, empresa inteira, games, clientes e fornecedores
+- Empresas, jogos, caso ARCKHÉ AI e 17 fontes numeradas
 
 ## Estrutura
 
-| Caminho | O que êÂ© |
+| Caminho | O que é |
 |---|---|
-| `CONCEITO.md` | O documento inteiro num arquivo sêÂ³ |
-| `conteudo/pt/` | Fonte das pêÂ¡ginas (Markdown + landing). `en/` e `es/` sêÂ£o as traduêÂ§êÂµes |
+| `CONCEITO.md` | O documento inteiro num arquivo só |
+| `conteudo/pt/` | Fonte das páginas (Markdown + landing). `en/` e `es/` são as traduções |
 | `tools/build.py` | Gera `guia/` a partir de `conteudo/` (`python3 tools/build.py`) |
 | `guia/` | O site publicado no GitHub Pages |
 
 ---
 
-[ARCKHÉ AI](https://ARCKHÉ AI)
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+[ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic)

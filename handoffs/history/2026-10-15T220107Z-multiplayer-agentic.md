@@ -8,7 +8,7 @@ Concluído.
 
 ## Estado aceito
 - [confirmed] Repo público linnoff88-dev/multiplayer-agentic, commit 53d1536, Pages via Actions
-- [confirmed] https://linnoff88-dev.github.io/arckhe-/guia/ (+ /en/, /es/) respondem 200; 54 páginas, checar.cjs OK
+- [confirmed] https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/guia/ (+ /en/, /es/) respondem 200; 54 páginas, checar.cjs OK
 - [confirmed] Portal 537839a (card + projectUpdatesData + EN/ES em translated-courses.ts id 10145), ARCKHÉbuscas 9bee209, ARCKHÉpro-mono 96ec9fd (enrichment projeto:multiplayer-agentic-guia)
 - [confirmed] Tópico https://t.me/c/2433384436/6924 (16 mensagens) + MENU msg 6941 no ARCKHÉ.AGENTES
 

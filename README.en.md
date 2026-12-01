@@ -1,6 +1,6 @@
 # Multiplayer Agentic
 
-[![Multiplayer AI](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
+[![Multiplayer AI](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ This is a concept document, not a finished program. It discusses what a system w
 
 ## 📖 Read the concept
 
-Full page (landing + document): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
+Full page (landing + document): **https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/guia/en/**
 
 - The idea, system shapes, technical base and open questions
 - Limits and security · Personalities and profiles

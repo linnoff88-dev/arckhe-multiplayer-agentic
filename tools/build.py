@@ -10,7 +10,7 @@ import markdown
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 CSS = (RAIZ / "tools" / "estilo.css").read_text()
-REPO = "https://github.com/linnoff88-dev/multiplayer-agentic"
+REPO = "https://github.com/linnoff88-dev/arckhe-multiplayer-agentic"
 SLUG = "multiplayer-agentic"
 
 ORDEM = ["conceito", "formas", "base-tecnica", "questoes", "limites-seguranca", "personalidades", "cenarios",
@@ -117,7 +117,7 @@ def pagina(lang, nome, titulos):
         "en": f'<a href="../{nome}.html">PT</a><a class="on" href="{nome}.html">EN</a><a href="../es/{nome}.html">ES</a>',
         "es": f'<a href="../{nome}.html">PT</a><a href="../en/{nome}.html">EN</a><a class="on" href="{nome}.html">ES</a>',
     }[lang]
-    base = f"https://linnoff88-dev.github.io/arckhe-{SLUG}/guia/"
+    base = f"https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/arckhe-{SLUG}/guia/"
     return f"""<!DOCTYPE html>
 <html lang="{t['html']}">
 <head>
