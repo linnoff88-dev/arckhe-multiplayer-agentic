@@ -9,7 +9,7 @@ Concluído.
 ## Estado aceito
 - [confirmed] Repo público linnoff88-dev/multiplayer-agentic, commit 53d1536, Pages via Actions
 - [confirmed] https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/guia/ (+ /en/, /es/) respondem 200; 54 páginas, checar.cjs OK
-- [confirmed] Portal 537839a (card + projectUpdatesData + EN/ES em translated-courses.ts id 10145), ARCKHÉbuscas 9bee209, ARCKHÉpro-mono 96ec9fd (enrichment projeto:multiplayer-agentic-guia)
+- [confirmed] Portal 537839a (card + projectUpdatesData + EN/ES em translated-courses.ts id 10145), ARCKHÉbuscas 9bee209, ARCKHÉ AI-mono 96ec9fd (enrichment projeto:multiplayer-agentic-guia)
 - [confirmed] Tópico https://t.me/c/2433384436/6924 (16 mensagens) + MENU msg 6941 no ARCKHÉ.AGENTES
 
 ## Proposto / tentado, nêo confirmado
@@ -19,7 +19,7 @@ Concluído.
 - Site gerado de conteudo/<lang>/ por tools/build.py; nunca editar guia/*.html à mêo
 
 ## Arquivos alterados
-- Todo o projeto (novo). Fora: ~/projetos/portal (Portal.tsx, courses.ts, translated-courses.ts), ~/projetos/ARCKHÉpro-mono/packages/content-base/enrichment.json, ~/projetos/output/posts-telegram/2026-10-15-multiplayer-agentic.md e capas/multiplayer-agentic.jpg
+- Todo o projeto (novo). Fora: ~/projetos/portal (Portal.tsx, courses.ts, translated-courses.ts), ~/projetos/ARCKHÉ AI-mono/packages/content-base/enrichment.json, ~/projetos/output/posts-telegram/2026-10-15-multiplayer-agentic.md e capas/multiplayer-agentic.jpg
 
 ## Memória e regras duráveis tocadas
 - nenhuma
