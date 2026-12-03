@@ -28,4 +28,4 @@ Full page (landing + document): **https://linnoff88-dev.github.io/arckhe-multipl
 
 ---
 
-[ARCKHÉ AI](https://ARCKHÉ AI)
+[ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/)
