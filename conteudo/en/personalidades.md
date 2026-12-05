@@ -58,7 +58,7 @@ Personalities that make sense in a shared space:
 
 ## 5. How personality combines with the rules
 
-- **Personality never overrides the limits.** A "provocative" agent still cannot publish without approval. (See [Limits and security](limites-seguranca.html).)
+- **Personality never overrides the limits.** A "provocative" agent still cannot publish without approval. (See [Limits and security](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/en/).)
 - **Personality lives in a file**, editable by the owner, and not scattered across prompts.
 - **Every personality identifies itself as an agent.** The possible exception is a deduction game in which everyone knows the rule beforehand.
 - **Consistency:** the same personality in all channels, or one variation per channel (more formal with a customer, looser with the team)?

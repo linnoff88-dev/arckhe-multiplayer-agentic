@@ -18,6 +18,6 @@
 - **2b:** the guest can request tasks, and the owner approves each one.
 - **2c:** guest with their own agent, in a shared channel with a cap on turns between agents.
 
-**Risks:** prompt injection coming from the guest's message ([question 3](questoes.html)) and privacy of the owner's memory (question 6).
+**Risks:** prompt injection coming from the guest's message ([question 3](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/en/)) and privacy of the owner's memory (question 6).
 
 **Makes sense when:** there is a partnership or a two-person project and the exchange today happens over WhatsApp, with screenshots.

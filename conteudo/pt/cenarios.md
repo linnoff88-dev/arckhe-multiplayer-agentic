@@ -1,6 +1,6 @@
 # Cenários de uso
 
-Sêo seis cenários, do menor para o maior em pessoas, risco e custo. Cada um traz quem participa, um exemplo de dia, o que aparece na tela e o que fica em aberto. As formas A–D estêo em [Formas do sistema](formas.html), as bases técnicas em [Base técnica](base-tecnica.html) e as questões numeradas em [Questões em aberto](questoes.html).
+Sêo seis cenários, do menor para o maior em pessoas, risco e custo. Cada um traz quem participa, um exemplo de dia, o que aparece na tela e o que fica em aberto. As formas A–D estêo em [Formas do sistema](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/), as bases técnicas em [Base técnica](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/) e as questões numeradas em [Questões em aberto](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/).
 
 ## Visêo geral
 

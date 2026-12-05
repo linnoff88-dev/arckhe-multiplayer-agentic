@@ -18,6 +18,6 @@
 - **2b:** o convidado pode pedir tarefas, e o dono aprova cada uma.
 - **2c:** convidado com o próprio agente, em canal compartilhado e com teto de turnos entre agentes.
 
-**Riscos:** injeçêo de prompt vinda da mensagem do convidado ([questêo 3](questoes.html)) e privacidade da memória do dono (questêo 6).
+**Riscos:** injeçêo de prompt vinda da mensagem do convidado ([questêo 3](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/)) e privacidade da memória do dono (questêo 6).
 
 **Faz sentido quando:** há uma parceria ou um projeto em dupla e a troca hoje acontece por WhatsApp, com prints.

@@ -17,5 +17,5 @@ Possible readings:
 1. Which of the readings above is closest to what you want?
 2. Form A, B, C or D?
 3. Is it worth testing Buzz [1] before thinking about building something of our own?
-4. Which of the six scenarios in [scenarios](cenarios.html) comes first? Climb step by step, or aim straight at a target scenario?
+4. Which of the six scenarios in [scenarios](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/en/) comes first? Climb step by step, or aim straight at a target scenario?
 5. Who else would join: only you, the team, or students and subscribers?

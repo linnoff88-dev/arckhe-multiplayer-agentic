@@ -1,6 +1,6 @@
 # Multiplayer Agentic
 
-[![IA Multijugador](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/guia/es/)
+[![IA Multijugador](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/guia/)](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 

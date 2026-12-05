@@ -1,187 +1,36 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Multiplayer Agentic — pessoas, agentes e bots no mesmo espaço</title>
-<meta name="description" content="Documento de conceito em discussêo: um sistema onde pessoas, agentes de IA e bots do Telegram trabalham no mesmo espaço. Seis cenários, limites, segurança, personalidades e 17 fontes.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/guia/es/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-@@CSS@@
-  .card h3 a{color:var(--txt)} .card h3 a:hover{color:var(--amb)}
-  .card .mais{display:inline-block;margin-top:.7em;font-size:.86rem;font-family:Sora;font-weight:600}
-  .q{counter-reset:q;list-style:none;padding:0;margin:0;max-width:74ch}
-  .q li{counter-increment:q;position:relative;padding:.7em 0 .7em 46px;border-bottom:1px solid var(--line)}
-  .q li:before{content:counter(q);position:absolute;left:0;top:.6em;width:30px;height:30px;border-radius:8px;background:rgba(226,162,59,.14);color:var(--amb);font-family:Sora;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem}
-
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body>
-
-<nav><div class="wrap">
-  <a class="brand" href="#top"><span class="emoji">🎮</span> Multiplayer Agentic</a>
-  <span class="sep">|</span>
-  <span class="clubpro">
-    <a class="ARCKHÉ" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ AI</a>
-    <span class="sep">-</span>
-    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">PRO</a>
-  </span>
-  <div class="links">
-    <a class="sec" href="#oque">O que é</a>
-    <a class="sec" href="#cenarios">Cenários</a>
-    <a class="sec" href="#atencao">Limites</a>
-    <a class="sec" href="#paginas">Páginas</a>
-    <span class="lang"><a class="on" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
-    <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-multiplayer-agentic" target="_blank" rel="noopener">GitHub</a>
-  </div>
-</div></nav>
-
-<header class="hero" id="top">
-  <div class="glow"></div>
-  <div class="wrap">
-    <div>
-      <span class="chip">Conceito em discussêo</span>
-      <h1>Da IA sozinha à IA <span class="amb">multiplayer</span></h1>
-      <p class="lead">Pessoas, agentes de IA e bots trabalhando no mesmo espaço, vendo o que chega e conversando entre si.</p>
-      <div class="cta">
-        <a class="btn" href="conceito.html">Ler o conceito</a>
-        <a class="btn ghost" href="#cenarios">Ver os 6 cenários</a>
-      </div>
-    </div>
-    <figure><img src="../capa/capa.png" alt="IA Multiplayer: pessoas, agentes e bots no mesmo espaço"></figure>
-  </div>
-</header>
-
-<section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">Em resumo</span>
-  <p>Este é um documento de conceito, nêo um programa pronto. Ele discute como seria um sistema em que pessoas, agentes de IA (como Claude Code e Codex) e bots do Telegram dividem os mesmos canais, como num chat de equipe. Hoje cada um usa a IA sozinho; a ideia é que o time inteiro, humanos e agentes, trabalhe junto e veja tudo o que está acontecendo. Serve para quem quer pensar esse modelo para uso próprio, para empresas ou para jogos. É só ler: cada página traz possibilidades, riscos e as fontes consultadas.</p>
-</div></section>
-
-<section id="oque"><div class="wrap">
-  <span class="chip">O que é</span>
-  <h2>Single-player × multiplayer</h2>
-  <p class="sub">Até agora, cada pessoa tem o seu assistente de IA isolado. No modelo multiplayer, pessoas e agentes de vários donos viram membros do mesmo espaço.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/../capa/capa.png" alt="Seis cenários: uso local, convidados, um setor, empresa inteira, games, clientes e fornecedores" loading="lazy" style="width:100%;display:block"></figure>
-  <div class="grid g3">
-    <div class="card"><h3>👥 Todos no mesmo canal</h3><p>Humanos e agentes sêo membros, com perfil próprio. Três pessoas podem falar com o mesmo agente ao mesmo tempo.</p></div>
-    <div class="card"><h3>🔁 Agente fala com agente</h3><p>Um agente pede ajuda a outro e eles resolvem juntos, com o humano aprovando o que sai para fora.</p></div>
-    <div class="card"><h3>📡 Tudo visível</h3><p>Mensagens do Telegram, dos agentes, das filas e das pessoas chegam numa tela só, em tempo real.</p></div>
-  </div>
-</div></section>
-
-<section id="formas"><div class="wrap">
-  <span class="chip">Formas possíveis</span>
-  <h2>Do painel ao time completo</h2>
-  <p class="sub">Quatro formas em discussêo, do mais simples ao mais completo.</p>
-  <div class="flow">
-    <span>A · Só observar</span><span class="arr">→</span>
-    <span>B · Observar e conversar</span><span class="arr">→</span>
-    <span>C · Multiplayer completo</span><span class="arr">→</span>
-    <span>D · Crescer por camadas</span>
-  </div>
-  <p style="margin-top:1.4em"><a href="formas.html">Ver prós e contras de cada forma →</a> · <a href="base-tecnica.html">Bases técnicas possíveis →</a></p>
-</div></section>
-
-<section id="cenarios"><div class="wrap">
-  <span class="chip">Cenários</span>
-  <h2>Seis cenários de uso</h2>
-  <p class="sub">Do menor para o maior em pessoas, risco e custo. Cada cenário tem uma página com quem participa, um dia típico, variações e riscos.</p>
-  <div class="grid g3">
-    <div class="card"><div class="num">1</div><h3><a href="cenario-1.html">Uso local</a></h3><p>Você e seus agentes. Um painel onde chega tudo o que bots, agentes e filas fazem.</p><a class="mais" href="cenario-1.html">Abrir →</a></div>
-    <div class="card"><div class="num">2</div><h3><a href="cenario-2.html">Com convidados</a></h3><p>Sócios e parceiros conversam com seus agentes, sem poder mandar neles.</p><a class="mais" href="cenario-2.html">Abrir →</a></div>
-    <div class="card"><div class="num">3</div><h3><a href="cenario-3.html">Um setor</a></h3><p>Uma equipe com agente líder, check-in diário e rotinas com aprovaçêo.</p><a class="mais" href="cenario-3.html">Abrir →</a></div>
-    <div class="card"><div class="num">4</div><h3><a href="cenario-4.html">Empresa inteira</a></h3><p>Vários setores, agentes por área, governança, auditoria e custo por área.</p><a class="mais" href="cenario-4.html">Abrir →</a></div>
-    <div class="card"><div class="num">5</div><h3><a href="cenario-5.html">Games</a></h3><p>Mestre-agente, NPCs com memória, times mistos e curso como missêo.</p><a class="mais" href="cenario-5.html">Abrir →</a></div>
-    <div class="card"><div class="num">6</div><h3><a href="cenario-6.html">Clientes e fornecedores</a></h3><p>Atendimento supervisionado e agente negociando com agente, com aprovaçêo humana.</p><a class="mais" href="cenario-6.html">Abrir →</a></div>
-  </div>
-  <p style="margin-top:1.4em"><a href="cenarios.html">Visêo geral e como os cenários se ligam →</a></p>
-</div></section>
-
-<section id="atencao"><div class="wrap">
-  <span class="chip">Pontos de atençêo</span>
-  <h2>Limites, segurança e personalidades</h2>
-  <p class="sub">Quanto mais gente e mais agentes no mesmo espaço, mais travas viram obrigatórias.</p>
-  <div class="grid g3">
-    <div class="card"><h3>⏱️ <a href="limites-seguranca.html">Limites</a></h3><p>Teto de turnos entre agentes, orçamento por sala, cota da assinatura, horário e disponibilidade.</p><a class="mais" href="limites-seguranca.html">Abrir →</a></div>
-    <div class="card"><h3>🛡️ <a href="limites-seguranca.html">Segurança</a></h3><p>Identidade, permissões, injeçêo de prompt, aprovaçêo humana, segredos, auditoria e LGPD.</p><a class="mais" href="limites-seguranca.html">Abrir →</a></div>
-    <div class="card"><h3>🎭 <a href="personalidades.html">Personalidades</a></h3><p>Perfis de pessoas e agentes, níveis de inteligência e arquétipos: líder, conselho, mestre de jogo, NPC.</p><a class="mais" href="personalidades.html">Abrir →</a></div>
-  </div>
-</div></section>
-
-<section id="paginas"><div class="wrap">
-  <span class="chip">Páginas</span>
-  <h2>O documento completo</h2>
-  <p class="sub">Leia na ordem ou pule para o que interessa.</p>
-  <div class="grid g4">
-    <div class="card"><h3><a href="conceito.html">A ideia</a></h3><p>De onde veio e a tese single-player × multiplayer.</p></div>
-    <div class="card"><h3><a href="formas.html">Formas do sistema</a></h3><p>Observar, conversar, completo ou por camadas.</p></div>
-    <div class="card"><h3><a href="base-tecnica.html">Base técnica</a></h3><p>Buzz, Matrix, Zulip, construçêo própria e outras.</p></div>
-    <div class="card"><h3><a href="questoes.html">Questões em aberto</a></h3><p>Identidade, custo, memória, privacidade, ruído.</p></div>
-    <div class="card"><h3><a href="empresas.html">Para empresas</a></h3><p>Usos e contrapontos.</p></div>
-    <div class="card"><h3><a href="jogos.html">Para jogos</a></h3><p>Formatos e o que as fontes dizem sobre limites.</p></div>
-    <div class="card"><h3><a href="caso-ARCKHÉ.html">Caso ARCKHÉ</a></h3><p>O que já existe e três leituras possíveis.</p></div>
-    <div class="card"><h3><a href="fontes.html">Fontes</a></h3><p>As 17 fontes consultadas, numeradas.</p></div>
-  </div>
-</div></section>
-
-<section id="discutir"><div class="wrap">
-  <span class="chip">Para discutir</span>
-  <h2>Perguntas abertas</h2>
-  <p class="sub">Nada aqui está decidido. Estas sêo as perguntas que orientam o próximo passo.</p>
-  <ol class="q">
-    <li>O ganho principal é colaborar (várias pessoas) ou observar (uma pessoa vendo vários agentes)?</li>
-    <li>Qual forma: só observar, observar e conversar, multiplayer completo ou crescer por camadas?</li>
-    <li>Vale testar uma base aberta pronta antes de construir algo próprio?</li>
-    <li>Qual cenário vem primeiro: subir degrau por degrau ou mirar direto num cenário-alvo?</li>
-    <li>Quem entra: só o dono, a equipe, ou alunos e clientes?</li>
-  </ol>
-</div></section>
-
-<footer>
-  <div class="wrap">
-    <div class="pill">Conceito</div><div class="pill">Agentes de IA</div><div class="pill">Multiplayer</div>
-    <p style="margin-top:18px">Multiplayer Agentic · documento de conceito em discussêo ·
-      <a href="https://github.com/linnoff88-dev/arckhe-multiplayer-agentic">linnoff88-dev/multiplayer-agentic</a> ·
-      <a href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ AI</a></p>
-  </div>
-</footer>
-
-<script>
-  (function(){
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Multiplayer Agentic — pessoas, agentes e bots no mesmo espaço</title> <meta name="description" content="Documento de conceito em discussão: um sistema onde pessoas, agentes de IA e bots do Telegram trabalham no mesmo espaço. Seis cenários, limites, segurança, personalidades e 17 fontes."> <link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/guia/"> <link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/guia/https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/"> <link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/guia/https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/"> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>@@CSS@@
+  .card h3 a{color:var(--txt)}.card h3 a:hover{color:var(--amb)}.card .mais{display:inline-block;margin-top:.7em;font-size:.86rem;font-family:Sora;font-weight:600}.q{counter-reset:q;list-style:none;padding:0;margin:0;max-width:74ch}.q li{counter-increment:q;position:relative;padding:.7em 0 .7em 46px;border-bottom:1px solid var(--line)}.q li:before{content:counter(q);position:absolute;left:0;top:.6em;width:30px;height:30px;border-radius:8px;background:rgba(108,103,189,.14);color:var(--amb);font-family:Sora;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <nav><div class="wrap"> <a class="brand" href="#top"><span class="emoji">🎮</span> Multiplayer Agentic</a> <span class="sep">|</span> <span class="brandlinks"> <a class="ARCKHÉ" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">Arckhé</a>  </span> <div class="links"> <a class="sec" href="#oque">O que é</a> <a class="sec" href="#cenarios">Cenários</a> <a class="sec" href="#atencao">Limites</a> <a class="sec" href="#paginas">Páginas</a> <span class="lang"><a class="on" href="./">PT</a><a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">EN</a><a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">ES</a></span> <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">🌙</button> <a class="btn" href="https://github.com/linnoff88-dev/arckhe-multiplayer-agentic" target="_blank" rel="noopener">GitHub</a> </div> </div></nav> <header class="hero" id="top"> <div class="glow"></div> <div class="wrap"> <div> <span class="chip">Conceito em discussão</span> <h1>Da IA sozinha à IA <span class="amb">multiplayer</span></h1> <p class="lead">Pessoas, agentes de IA e bots trabalhando no mesmo espaço, vendo o que chega e conversando entre si.</p> <div class="cta"> <a class="btn" href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Ler o conceito</a> <a class="btn ghost" href="#cenarios">Ver os 6 cenários</a> </div> </div> <figure><img src="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/" alt="IA Multiplayer: pessoas, agentes e bots no mesmo espaço"></figure> </div> </header> <section id="resumo" class="resumo"><div class="wrap"> <span class="chip">Em resumo</span> <p>Este é um documento de conceito, não um programa pronto. Ele discute como seria um sistema em que pessoas, agentes de IA (como Claude Code e Codex) e bots do Telegram dividem os mesmos canais, como num chat de equipe. Hoje cada um usa a IA sozinho; a ideia é que o time inteiro, humanos e agentes, trabalhe junto e veja tudo o que está acontecendo. Serve para quem quer pensar esse modelo para uso próprio, para empresas ou para jogos. É só ler: cada página traz possibilidades, riscos e as fontes consultadas.</p> </div></section> <section id="oque"><div class="wrap"> <span class="chip">O que é</span> <h2>Single-player × multiplayer</h2> <p class="sub">Até agora, cada pessoa tem o seu assistente de IA isolado. No modelo multiplayer, pessoas e agentes de vários donos viram membros do mesmo espaço.</p> <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/" alt="Seis cenários: uso local, convidados, um setor, empresa inteira, games, clientes e fornecedores" loading="lazy" style="width:100%;display:block"></figure> <div class="grid g3"> <div class="card"><h3>👥 Todos no mesmo canal</h3><p>Humanos e agentes são membros, com perfil próprio. Três pessoas podem falar com o mesmo agente ao mesmo tempo.</p></div> <div class="card"><h3>🔁 Agente fala com agente</h3><p>Um agente pede ajuda a outro e eles resolvem juntos, com o humano aprovando o que sai para fora.</p></div> <div class="card"><h3>📡 Tudo visível</h3><p>Mensagens do Telegram, dos agentes, das filas e das pessoas chegam numa tela só, em tempo real.</p></div> </div> </div></section> <section id="formas"><div class="wrap"> <span class="chip">Formas possíveis</span> <h2>Do painel ao time completo</h2> <p class="sub">Quatro formas em discussão, do mais simples ao mais completo.</p> <div class="flow"> <span>A · Só observar</span><span class="arr">→</span> <span>B · Observar e conversar</span><span class="arr">→</span> <span>C · Multiplayer completo</span><span class="arr">→</span> <span>D · Crescer por camadas</span> </div> <p style="margin-top:1.4em"><a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Ver prós e contras de cada forma →</a> · <a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Bases técnicas possíveis →</a></p> </div></section> <section id="cenarios"><div class="wrap"> <span class="chip">Cenários</span> <h2>Seis cenários de uso</h2> <p class="sub">Do menor para o maior em pessoas, risco e custo. Cada cenário tem uma página com quem participa, um dia típico, variações e riscos.</p> <div class="grid g3"> <div class="card"><div class="num">1</div><h3><a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Uso local</a></h3><p>Você e seus agentes. Um painel onde chega tudo o que bots, agentes e filas fazem.</p><a class="mais" href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Abrir →</a></div> <div class="card"><div class="num">2</div><h3><a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Com convidados</a></h3><p>Sócios e parceiros conversam com seus agentes, sem poder mandar neles.</p><a class="mais" href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Abrir →</a></div> <div class="card"><div class="num">3</div><h3><a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Um setor</a></h3><p>Uma equipe com agente líder, check-in diário e rotinas com aprovação.</p><a class="mais" href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Abrir →</a></div> <div class="card"><div class="num">4</div><h3><a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Empresa inteira</a></h3><p>Vários setores, agentes por área, governança, auditoria e custo por área.</p><a class="mais" href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Abrir →</a></div> <div class="card"><div class="num">5</div><h3><a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Games</a></h3><p>Mestre-agente, NPCs com memória, times mistos e curso como missão.</p><a class="mais" href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Abrir →</a></div> <div class="card"><div class="num">6</div><h3><a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Clientes e fornecedores</a></h3><p>Atendimento supervisionado e agente negociando com agente, com aprovação humana.</p><a class="mais" href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Abrir →</a></div> </div> <p style="margin-top:1.4em"><a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Visão geral e como os cenários se ligam →</a></p> </div></section> <section id="atencao"><div class="wrap"> <span class="chip">Pontos de atenção</span> <h2>Limites, segurança e personalidades</h2> <p class="sub">Quanto mais gente e mais agentes no mesmo espaço, mais travas viram obrigatórias.</p> <div class="grid g3"> <div class="card"><h3>⏱️ <a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Limites</a></h3><p>Teto de turnos entre agentes, orçamento por sala, cota da assinatura, horário e disponibilidade.</p><a class="mais" href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Abrir →</a></div> <div class="card"><h3>🛡️ <a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Segurança</a></h3><p>Identidade, permissões, injeção de prompt, aprovação humana, segredos, auditoria e LGPD.</p><a class="mais" href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Abrir →</a></div> <div class="card"><h3>🎭 <a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Personalidades</a></h3><p>Perfis de pessoas e agentes, níveis de inteligência e arquétipos: líder, conselho, mestre de jogo, NPC.</p><a class="mais" href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Abrir →</a></div> </div> </div></section> <section id="paginas"><div class="wrap"> <span class="chip">Páginas</span> <h2>O documento completo</h2> <p class="sub">Leia na ordem ou pule para o que interessa.</p> <div class="grid g4"> <div class="card"><h3><a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">A ideia</a></h3><p>De onde veio e a tese single-player × multiplayer.</p></div> <div class="card"><h3><a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Formas do sistema</a></h3><p>Observar, conversar, completo ou por camadas.</p></div> <div class="card"><h3><a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Base técnica</a></h3><p>Buzz, Matrix, Zulip, construção própria e outras.</p></div> <div class="card"><h3><a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Questões em aberto</a></h3><p>Identidade, custo, memória, privacidade, ruído.</p></div> <div class="card"><h3><a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Para empresas</a></h3><p>Usos e contrapontos.</p></div> <div class="card"><h3><a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Para jogos</a></h3><p>Formatos e o que as fontes dizem sobre limites.</p></div> <div class="card"><h3><a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Caso ARCKHÉ</a></h3><p>O que já existe e três leituras possíveis.</p></div> <div class="card"><h3><a href="https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/">Fontes</a></h3><p>As 17 fontes consultadas, numeradas.</p></div> </div> </div></section> <section id="discutir"><div class="wrap"> <span class="chip">Para discutir</span> <h2>Perguntas abertas</h2> <p class="sub">Nada aqui está decidido. Estas são as perguntas que orientam o próximo passo.</p> <ol class="q"> <li>O ganho principal é colaborar (várias pessoas) ou observar (uma pessoa vendo vários agentes)?</li> <li>Qual forma: só observar, observar e conversar, multiplayer completo ou crescer por camadas?</li> <li>Vale testar uma base aberta pronta antes de construir algo próprio?</li> <li>Qual cenário vem primeiro: subir degrau por degrau ou mirar direto num cenário-alvo?</li> <li>Quem entra: só o dono, a equipe, ou alunos e clientes?</li> </ol> </div></section> <footer> <div class="wrap"> <div class="pill">Conceito</div><div class="pill">Agentes de IA</div><div class="pill">Multiplayer</div> <p style="margin-top:18px">Multiplayer Agentic · documento de conceito em discussão · <a href="https://github.com/linnoff88-dev/arckhe-multiplayer-agentic">linnoff88-dev/multiplayer-agentic</a> · <a href="https://linnoff88-dev.github.io/arckhe-ai/">Arckhé</a></p> </div> </footer> <script> (function(){
     var KEY='multiplayer-agentic-theme';
     var b=document.body, t=document.getElementById('themeToggle');
     if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
@@ -190,7 +39,45 @@
       t.textContent=light?'☀️':'🌙';
       localStorage.setItem(KEY, light?'light':'dark');
     });
-  })();
-</script>
-</body>
-</html>
+  })(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

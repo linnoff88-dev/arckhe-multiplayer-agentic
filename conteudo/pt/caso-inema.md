@@ -17,5 +17,5 @@ Leituras possíveis:
 1. Qual das leituras acima é a mais próxima do que você quer?
 2. Forma A, B, C ou D?
 3. Vale testar o Buzz [1] antes de pensar em construir algo próprio?
-4. Qual dos seis cenários da [cenários](cenarios.html) é o primeiro? Subir degrau por degrau, ou mirar direto num cenário-alvo?
+4. Qual dos seis cenários da [cenários](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/pt/) é o primeiro? Subir degrau por degrau, ou mirar direto num cenário-alvo?
 5. Quem mais entraria: só você, a equipe, ou alunos e assinantes?

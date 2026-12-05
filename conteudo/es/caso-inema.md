@@ -17,5 +17,5 @@ Lecturas posibles:
 1. ¿Cuál de las lecturas de arriba se acerca más a lo que quieres?
 2. ¿Forma A, B, C o D?
 3. ¿Vale la pena probar Buzz [1] antes de pensar en construir algo propio?
-4. ¿Cuál de los seis escenarios de [escenarios](cenarios.html) es el primero? ¿Subir peldaño por peldaño, o apuntar directo a un escenario objetivo?
+4. ¿Cuál de los seis escenarios de [escenarios](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/es/) es el primero? ¿Subir peldaño por peldaño, o apuntar directo a un escenario objetivo?
 5. ¿Quién más entraría: solo tú, el equipo, o alumnos y suscriptores?

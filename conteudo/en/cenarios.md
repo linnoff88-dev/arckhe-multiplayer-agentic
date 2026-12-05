@@ -1,6 +1,6 @@
 # Use scenarios
 
-There are six scenarios, from smallest to largest in people, risk and cost. Each one covers who takes part, an example day, what shows on screen and what stays open. Forms A–D are in [System forms](formas.html), the technical bases in [Technical base](base-tecnica.html) and the numbered questions in [Open questions](questoes.html).
+There are six scenarios, from smallest to largest in people, risk and cost. Each one covers who takes part, an example day, what shows on screen and what stays open. Forms A–D are in [System forms](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/en/), the technical bases in [Technical base](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/en/) and the numbered questions in [Open questions](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/en/).
 
 ## Overview
 

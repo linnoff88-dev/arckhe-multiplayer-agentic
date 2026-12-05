@@ -58,7 +58,7 @@ Personalidades que tienen sentido en un espacio compartido:
 
 ## 5. Cómo se combina la personalidad con las reglas
 
-- **La personalidad nunca pasa por encima de los límites.** Un agente "provocador" sigue sin poder publicar sin aprobación. (Ver [Límites y seguridad](limites-seguranca.html).)
+- **La personalidad nunca pasa por encima de los límites.** Un agente "provocador" sigue sin poder publicar sin aprobación. (Ver [Límites y seguridad](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/conteudo/es/).)
 - **La personalidad queda en un archivo**, editable por el dueño, y no esparcida en prompts.
 - **Toda personalidad se identifica como agente.** La excepción posible es un juego de deducción en el que todos conocen la regla de antemano.
 - **Coherencia:** ¿la misma personalidad en todos los canales, o una variación por canal (más formal con el cliente, más suelta con el equipo)?
