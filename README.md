@@ -28,4 +28,4 @@ Página completa (landing + documento): **https://linnoff88-dev.github.io/arckhe
 
 ---
 
-[ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic)
+[ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-multiplayer-agentic/)
